@@ -4,10 +4,7 @@ const validate = require('./src/validation')
 const util = require('./src/utils')
 
 const PORT = 3000
-function SendJSON(res, status, payload) {
-    res.writeHead(status, { "Content-Type": "application/json" })
-    res.end(JSON.stringify(payload))
-}
+
 
 const server = http.createServer(async (req, res) => {
     const { method, pathname, query } = util.parseRequest(req)
@@ -16,23 +13,23 @@ const server = http.createServer(async (req, res) => {
     try {
         if (method === 'GET' && detailMatch) {
             const task = await repo.TaskById(Number(detailMatch.id))
-            if (!product) return SendJSON(res, 404, { error: "Not found" })
-            return sendJSON(res, 200, product)
+            if (!task) return util.SendJSON(res, 404, { error: "Not found Task" })
+            return util.SendJSON(res, 200, task)
         }
 
         if (method === 'GET' && "/api/tasks?status=pending") {
             const statusGet = await repo.taskByStatus(req)
 
-            if (!statusGet) return sendJSON(res, 404, { error: "Not found" })
-            return sendJSON(res, 200, statusGet)
+            if (!statusGet) return util.SendJSON(res, 404, { error: "Not found" })
+            return util.SendJSON(res, 200, statusGet)
 
         }
 
         if (method === 'GET' && "/api/tasks?priority=high") {
             const priorityGet = await repo.TaskByPriority(req)
 
-            if (!priorityGet) return sendJSON(res, 404, { error: "Not found" })
-            return sendJSON(res, 200, priorityGet)
+            if (!priorityGet) return util.SendJSON(res, 404, { error: "Not found" })
+            return util.SendJSON(res, 200, priorityGet)
 
         }
 
@@ -40,7 +37,7 @@ const server = http.createServer(async (req, res) => {
             const body = await util.parseBody(req)
             // const ValidateTask = validate.ValidatedTask(body)
             const created = await repo.create(body)
-            return sendJSON(res, 400, created)
+            return util.SendJSON(res, 400, created)
         }
 
         if (method === 'PUT' && detailMatch) {
@@ -49,9 +46,9 @@ const server = http.createServer(async (req, res) => {
             const taskUpd = await repo.UpdateTask(id)
             const validateUpd = validate.ValidateTask(taskUpd)
             if (!validateUpd) {
-                return sendJSON(res, 400, validateUpd)
+                return util.SendJSON(res, 400, validateUpd)
             }
-            return sendJSON(res, 200, taskUpd)
+            return util.SendJSON(res, 200, taskUpd)
 
         }
 
@@ -59,14 +56,14 @@ const server = http.createServer(async (req, res) => {
             const id = Number(detailMatch.id)
             const delTask = await repo.remove(id)
             if (delTask) {
-                return sendJSON(res, 200, { message: "Task Successfully deleted!!" })
+                return util.SendJSON(res, 200, { message: "Task Successfully deleted!!" })
             }
-            return sendJSON(res, 404, { error: "Not found!!" })
+            return util.SendJSON(res, 404, { error: "Not found!!" })
         }
-        sendJSON(res, 404, { error: "Route not found" })
+        util.SendJSON(res, 404, { error: "Route not found" })
     }
     catch (error) {
-        //sendJSON(res, 500, { error: error.message })
+        //util.SendJSON(res, 500, { error: error.message })
         console.log(error)
     }
 

@@ -7,7 +7,6 @@ const chemin = path.join(__dirname, "..", "data", "tasks.json");
 
 async function ReadFile() {
     try {
-        chemin = path.join(__dirname, "..", "data", "tasks.json");
         const FileToRead = await fs.readFile(chemin, 'utf-8');
         const ParseFile = JSON.parse(FileToRead);
         return ParseFile;
@@ -19,7 +18,7 @@ async function ReadFile() {
 
 async function AllTask() {
     try {
-        const files = await readFile();
+        const files = await ReadFile();
         return files;
     }
     catch (error) {
@@ -29,8 +28,8 @@ async function AllTask() {
 
 async function TaskById(id) {
     try {
-        const files = await readFile();
-        const task = files.findId(t => t.id === id);
+        const files = await ReadFile();
+        const task = files.find(t => t.id === id);
         return task;
     }
     catch (error) {
@@ -40,12 +39,12 @@ async function TaskById(id) {
 // query retourne un object {eg: status : value}
 async function taskByStatus(req) {
     try {
-        const files = await readFile();
+        const files = await ReadFile();
         const reqUrl = parseRequest(req);
         if (!reqUrl.query.status) {
             return null;
         }
-        const filteredTask = files.filter(t => Number(reqUrl.query.status) === t.status);
+        const filteredTask = files.filter(t => reqUrl.query.status === t.status);
         return filteredTask
     }
     catch (error) {
@@ -56,7 +55,7 @@ async function taskByStatus(req) {
 
 async function TasksByPriority(req) {
     try {
-        const files = await readFile();
+        const files = await ReadFile();
         const reqUrl = parseRequest(req);
         if (!reqUrl.query.priority) {
             return null;
@@ -71,7 +70,7 @@ async function TasksByPriority(req) {
 
 async function createTask(info) {
     try {
-        const files = await readFile();
+        const files = await ReadFile();
         const autoId = Math.max(0, ...files.map(p => p.id)) + 1
         const newTask = {
             id: autoId,
@@ -93,7 +92,7 @@ async function createTask(info) {
 
 async function UpdateTask(id, info) {
     try {
-        const files = await readFile();
+        const files = await ReadFile();
         const idToUpd = TaskById(id);
         if (!idToUpd) {
             console.error(`Tache introuvable!!`);
@@ -116,7 +115,7 @@ async function UpdateTask(id, info) {
 async function DeleteTask(id) {
     const tasks = []
     try {
-        const files = await readFile();
+        const files = await ReadFile();
         const idToDel = TaskById(id);
         if (!idToDel) {
             console.error(`Tache introuvable!!`);

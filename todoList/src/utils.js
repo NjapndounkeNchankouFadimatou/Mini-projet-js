@@ -7,6 +7,11 @@ we parse the body of a url to have info on url */
 /* parseBody recupere les infos les donnees envoyer avec PUT et Post qui on un corps, 
 parseRequest recupere la methode et url */
 
+function SendJSON(res, status, payload) {
+    res.writeHead(status, { "Content-Type": "application/json" })
+    res.end(JSON.stringify(payload))
+}
+
 function parseRequest(req) {
     const reqUrl = req.url; // on recupere l'url de la requete
     const parseUrl = url.parse(reqUrl, true) // on force le parsing de l'url
@@ -54,4 +59,4 @@ function matchRoute(pathname, pattern) {
 
 }
 
-module.exports = { parseRequest, ParseBody, matchRoute }
+module.exports = { parseRequest, ParseBody, matchRoute , SendJSON }

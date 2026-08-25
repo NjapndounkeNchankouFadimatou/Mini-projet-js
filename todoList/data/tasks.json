@@ -6,6 +6,15 @@
     "status": "pending",
     "priority": "high",
     "createdAt": "2024-01-15"
+},
+
+{
+    "id": 2,
+    "title": "DO Node.js",
+    "description": "Revoir le routing et les core modules",
+    "status": "done",
+    "priority": "medium",
+    "createdAt": "2024-01-15"
 }
 
 ]
