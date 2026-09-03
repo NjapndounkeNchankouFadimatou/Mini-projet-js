@@ -1,0 +1,49 @@
+{% block header %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire</title>
+</head>
+{% endblock %}
+{% block content %}
+{% endblock %}
+<body>
+    <h1>Categorie</h1>
+    <div>
+        <select name="cat" id="categorie-id">
+            {{for cat in categories}}
+            <option value="{{cat.name}}">{{cat.name}}</option>
+            {{endfor}}
+        </select>
+
+    </div>
+    <p>or</p>
+    <div>
+        <p>Entrez une nouvelle categorie</p>
+        <form action="ajout" method="POST">
+            <labe for="category">Categorie</label>
+                <input type="text" name="category" id="category" placeholder="Entrez votre category">
+                <button type="submit">Envoyer</button>
+        </form>
+    </div>
+
+
+    <div class="product-sec">
+        <form action="ajout_produit">
+            <label for="name">
+                <input type="text" name="prod-name" id="name">
+            </label>
+            <label for="price">
+                <input type="text" name="prod-price" id="price">
+            </label>
+            <label for="quantity"></label>
+            <input type="number" name="prod-quant" id="quantity">
+            <button type="submit">Envoyer</button>
+        </form>
+    </div>
+</body>
+
+</html>

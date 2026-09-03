@@ -10,3 +10,4 @@ class Product(dBase.Model) :
    price = dBase.Column(dBase.Interger)
    quantity = dBase.Column(dBase.Float)
    id_category = dBase.Column(dBase.Interger , dBase.foreign_key('Category.id') , nullable = False)
+   category = dBase.relationship('Category')
